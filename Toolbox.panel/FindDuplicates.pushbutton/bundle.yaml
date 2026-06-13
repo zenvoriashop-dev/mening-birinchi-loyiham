@@ -1,0 +1,4 @@
+title: "Duplicate\nFinder"
+tooltip: "Ustma-ust turgan dublikat elementlarni topadi: bir xil tip + bir joyda. Topgach: Revit'da tanlaydi, vaqtincha ajratib ko'rsatadi (Isolate) yoki tasdiq bilan ortiqcha nusxalarni o'chiradi (bitta Ctrl+Z bilan qaytadi)."
+author: "Antigravity AI"
+help_url: "https://pyrevitlabs.brand.io"

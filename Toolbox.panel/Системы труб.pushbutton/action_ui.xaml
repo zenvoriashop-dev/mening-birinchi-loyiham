@@ -1,0 +1,310 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pipe Master" Width="400" SizeToContent="Height" MaxHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent" Topmost="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="12"
+        WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" ShowInTaskbar="False">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="Accent"      Color="#0067C0"/>
+        <SolidColorBrush x:Key="AccentDark"  Color="#005BA1"/>
+        <SolidColorBrush x:Key="AccentLight" Color="#E8F1FB"/>
+        <SolidColorBrush x:Key="BgWindow"    Color="#FAFAFA"/>
+        <SolidColorBrush x:Key="BgCard"      Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BgInput"     Color="#F3F3F3"/>
+        <SolidColorBrush x:Key="BorderSoft"  Color="#E5E5E5"/>
+        <SolidColorBrush x:Key="TextDark"    Color="#1A1A1A"/>
+        <SolidColorBrush x:Key="TextMuted"   Color="#606060"/>
+        <SolidColorBrush x:Key="TrackOff"    Color="#C8C8C8"/>
+
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="11"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDark}"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Accent}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="33"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentDark}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="33"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{StaticResource BgCard}" CornerRadius="6"
+                                BorderBrush="{StaticResource Accent}" BorderThickness="1.2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentLight}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NumBox" TargetType="TextBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDark}"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style x:Key="Seg" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="0,7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentLight}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource Accent}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Toggle" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDark}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal">
+                            <Border x:Name="track" Width="40" Height="20" CornerRadius="10"
+                                    Background="{StaticResource TrackOff}" VerticalAlignment="Center">
+                                <Ellipse x:Name="thumb" Width="14" Height="14" Fill="White"
+                                         HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                            </Border>
+                            <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="track" Property="Background" Value="{StaticResource Accent}"/>
+                                <Setter TargetName="thumb" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="thumb" Property="Margin" Value="0,0,3,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{StaticResource BgWindow}" CornerRadius="10" BorderBrush="#D0D0D0" BorderThickness="1">
+        <Grid Margin="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER -->
+            <Grid x:Name="headerBar" Grid.Row="0" Margin="0,0,0,10" Background="Transparent">
+                <StackPanel>
+                    <TextBlock Text="Pipe Master" FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource TextDark}"/>
+                    <TextBlock x:Name="found_text" Text="Topildi: 0 ta element" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Button x:Name="btnClose" Content="&#xE8BB;" FontFamily="Segoe MDL2 Assets"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Width="28" Height="28" Background="Transparent" BorderThickness="0"
+                        Foreground="{StaticResource TextMuted}" FontSize="11" Cursor="Hand" ToolTip="Yopish"/>
+            </Grid>
+
+            <StackPanel Grid.Row="1">
+                <!-- TABLAR (segmentli) -->
+                <Border Background="{StaticResource BgInput}" CornerRadius="8" Padding="3" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <RadioButton x:Name="tab_modify" Grid.Column="0" GroupName="pmtab" Content="O'zgartirish" Style="{StaticResource Seg}" IsChecked="True"/>
+                        <RadioButton x:Name="tab_analyze" Grid.Column="1" GroupName="pmtab" Content="Tahlil" Style="{StaticResource Seg}"/>
+                        <RadioButton x:Name="tab_export" Grid.Column="2" GroupName="pmtab" Content="Eksport" Style="{StaticResource Seg}"/>
+                    </Grid>
+                </Border>
+
+                <!-- ═══ TAB: O'ZGARTIRISH ═══ -->
+                <StackPanel x:Name="modify_content">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="AMAL" Style="{StaticResource SectionHeader}"/>
+                            <ComboBox x:Name="action_combo" SelectedIndex="0">
+                                <ComboBoxItem Content="Faqat tanlash"/>
+                                <ComboBoxItem Content="Tanlash + sistemani almashtirish"/>
+                                <ComboBoxItem Content="Tanlash + izolyatsiya qo'shish"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="target_panel" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="MAQSAD SISTEMA" Style="{StaticResource SectionHeader}"/>
+                            <ComboBox x:Name="target_combo"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="preview_panel" Background="{StaticResource AccentLight}" CornerRadius="8" Padding="11" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="TEKSHIRUV" Style="{StaticResource SectionHeader}" Foreground="{StaticResource Accent}"/>
+                            <TextBlock x:Name="change_text" Text="O'zgaradi: —" FontSize="13" Foreground="{StaticResource TextDark}" Margin="0,0,0,3"/>
+                            <TextBlock x:Name="skip_text" Text="O'tkaziladi: —" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="insulation_panel" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="IZOLYATSIYA TURI" Style="{StaticResource SectionHeader}"/>
+                            <ComboBox x:Name="ins_combo"/>
+                            <Grid Margin="0,11,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="110"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Qalinlik (mm)" Style="{StaticResource SectionHeader}" Margin="0,0,0,2"/>
+                                </StackPanel>
+                                <TextBox x:Name="ins_thickness" Grid.Column="2" Text="9" Style="{StaticResource NumBox}"/>
+                            </Grid>
+                            <CheckBox x:Name="chkReplace" Content="Mavjudini almashtirish" Style="{StaticResource Toggle}" Margin="0,11,0,0" IsChecked="True"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="ins_preview_panel" Background="{StaticResource AccentLight}" CornerRadius="8" Padding="11" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="TEKSHIRUV" Style="{StaticResource SectionHeader}" Foreground="{StaticResource Accent}"/>
+                            <TextBlock x:Name="ins_add_text" Text="Qo'shiladi: —" FontSize="13" Foreground="{StaticResource TextDark}" Margin="0,0,0,3"/>
+                            <TextBlock x:Name="ins_exist_text" Text="Mavjud izolyatsiyali: —" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <CheckBox x:Name="chkCsv" Content="CSV-hisobot saqlash (ish stoliga)" Style="{StaticResource Toggle}" Margin="2,2,0,10"/>
+                </StackPanel>
+
+                <!-- ═══ TAB: TAHLIL ═══ -->
+                <StackPanel x:Name="analyze_content">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="TAHLIL TURI" Style="{StaticResource SectionHeader}"/>
+                            <ComboBox x:Name="analyze_combo" SelectedIndex="0">
+                                <ComboBoxItem Content="Sistema mos kelmasligi"/>
+                                <ComboBoxItem Content="Ulanmagan trubalar (ochiq uch)"/>
+                                <ComboBoxItem Content="Issiq pol balandligi (izolyatsiya pastda)"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{StaticResource AccentLight}" CornerRadius="8" Padding="11" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="NATIJA" Style="{StaticResource SectionHeader}" Foreground="{StaticResource Accent}"/>
+                            <TextBlock x:Name="analyze_hint"
+                                       Text="«Tekshirish» bossangiz: muammoli trubalar topiladi va Revitda tanlanadi (model o'zgarmaydi)."
+                                       TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextDark}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- ═══ TAB: EKSPORT ═══ -->
+                <StackPanel x:Name="export_content">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="MAYDONLAR" Style="{StaticResource SectionHeader}"/>
+                            <CheckBox x:Name="chkFieldInsul"  Content="Izolyatsiya"      Style="{StaticResource Toggle}" Margin="0,2,0,0"  IsChecked="True"/>
+                            <CheckBox x:Name="chkFieldSystem" Content="Sistema"          Style="{StaticResource Toggle}" Margin="0,8,0,0"  IsChecked="True"/>
+                            <CheckBox x:Name="chkFieldDiam"   Content="Diametr"          Style="{StaticResource Toggle}" Margin="0,8,0,0"  IsChecked="True"/>
+                            <CheckBox x:Name="chkFieldLength" Content="Uzunlik"          Style="{StaticResource Toggle}" Margin="0,8,0,0"  IsChecked="True"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="CHIQISH" Style="{StaticResource SectionHeader}"/>
+                            <CheckBox x:Name="chkWriteParams" Content="Revit parametrlariga yozish (спецификация)" Style="{StaticResource Toggle}" Margin="0,2,0,0" IsChecked="True"/>
+                            <CheckBox x:Name="chkExportCsv"   Content="Excel/CSV faylga saqlash (ish stoliga)"   Style="{StaticResource Toggle}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{StaticResource AccentLight}" CornerRadius="8" Padding="11" Margin="0,0,0,8">
+                        <TextBlock x:Name="export_count_text" Text="0 ta elementga yoziladi" FontSize="13" Foreground="{StaticResource TextDark}"/>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- TUGMALAR -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="btnCancel" Grid.Column="0" Content="Bekor qilish" Style="{StaticResource SecondaryBtn}"/>
+                <Button x:Name="btnOk" Grid.Column="2" Content="O'zgartirish" Style="{StaticResource PrimaryBtn}"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

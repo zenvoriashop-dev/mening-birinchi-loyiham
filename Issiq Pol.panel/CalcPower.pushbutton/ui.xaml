@@ -1,0 +1,98 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Issiq Pol Hisoboti" Width="400" SizeToContent="Height" WindowStartupLocation="CenterScreen" Background="#F4F6F8" ResizeMode="NoResize">
+    <Window.Resources>
+        <!-- Modern styles -->
+        <Style TargetType="Label">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#222B36" />
+            <Setter Property="Margin" Value="0,10,0,2" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="BorderBrush" Value="#C4CDD5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#0052CC" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="5,8" />
+            <Setter Property="BorderBrush" Value="#C4CDD5" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#0052CC" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="10,12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="{TemplateBinding Background}" CornerRadius="6" BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#0065FF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#0747A6" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border Padding="25">
+        <StackPanel>
+            <TextBlock Text="Avto Razdelitel joylash" FontFamily="Segoe UI" FontSize="20" FontWeight="Bold" Foreground="#172B4D" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            
+            <Label Content="Razdelitel / Oborudovaniye Turini tanlang:" />
+            <ComboBox x:Name="cmbEquipmentType" Height="38" />
+            
+            <Label Content="Trubaning 1 metri qoplaydigan yuzasi (m²): (0.21)" />
+            <TextBox x:Name="txtSpacing" Text="0.21" Height="36"/>
+            
+            <Label Content="Xona isishi kuchi (Vt / m²):" />
+            <TextBox x:Name="txtPower" Text="50" Height="36"/>
+            
+            <Label Content="Qo'shimcha zapas (Vt):" />
+            <TextBox x:Name="txtZapas" Text="50" Height="36"/>
+            
+            <Label Content="Minimum nijnaya otmetka (mm):" />
+            <TextBox x:Name="txtMinElev" Text="20" Height="36"/>
+            
+            <Border Margin="0,25,0,0">
+                <Button x:Name="btnCalculate" Content="⚙️ Hisoblash va Joylashtirish" Click="btnCalculate_Click" Height="45"/>
+            </Border>
+            
+            <TextBlock Text="Antigravity Workflow" FontFamily="Segoe UI" FontSize="11" Foreground="#97A0AF" HorizontalAlignment="Center" Margin="0,15,0,0"/>
+
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,32 @@
+TPX - Spiral (Ulitka) Issiq Pol Skripti
+========================================
+
+MAQSAD:
+Tanlangan xona (Room) chegarasiga qarab faqat xona ichidagi ulitka (spiral) issiq pol trubalarini avtomatik chizish. 
+Podacha va obratka yo'llari xona chegarasidan (ochiq uchlardan) eshik yoki kollektorgacha foydalanuvchi tomonidan qo'lda chiziladi.
+
+ASOSIY XUSUSIYATLAR:
+1. Bir xonada bir nechta konturlarni (spirallarni) qo'llab-quvvatlash. Avtomatik hisoblash yoki qo'lda tanlash.
+2. Borish (podacha) va qaytish (obratka) trubalari.
+3. Foydalanuvchi ko'rsatgan nuqtaga (ochiq uchlar tomonga) qarab spirallarni joylashtirish va yo'naltirish.
+4. UI orqali barcha parametrlarni boshqarish: Max kontur uzunligi, Qadam (shag), Devordan chekinish, Truba tipi, Diametr, Poldan offset, Sistemalar.
+5. "RAUTITAN stabil" 16mm trubalar va "ТП11" / "ТП21" sistemalari uchun mo'ljallangan (amaldagi modelga moslangan).
+6. Geometriya sof "Ulitka" (Tashqidan ichkariga borish, markazda burilish, ichkaridan tashqariga qaytish, yarim shag siljish bilan).
+
+ISH MANTIQI:
+1. Xonani tanlash (PickObject - Room).
+2. Ochiq uchlar chiqishi kerak bo'lgan devor/tomonga yaqin joyda nuqta bosish (PickPoint).
+3. Xona maydoni va parametrlar asosida konturlar soni aniqlanadi.
+4. Xona poligonlari teng zonalarga (num_circuits ga) bo'linadi.
+5. Har bir zona uchun "spiral_engine" orqali borish va qaytish nuqtalari (XYZ) generatsiya qilinadi.
+6. "revit_pipe_creator" orqali trubalar va ular orasidagi elbow (90 gradus burilishlar) Revitda yaratiladi.
+7. Markaziy nuqtada borish va qaytish trubalari elbow bilan tutashtiriladi.
+8. Natija va jami metrlar haqida xabar chiqadi.
+
+TEXNIK DETALLAR:
+- pyRevit, IronPython 2.7, WPF XAML.
+- Modullar: script.py, ui.xaml, spiral_engine.py, revit_pipe_creator.py.
+- Poldan balandlik (Z offset) = 30-37mm.
+- Qadam (Step) = 200mm (standart). Borish va qaytish orasidagi masofa step/2 = 100mm.
+- Xona chegarasi Room.GetBoundarySegments orqali olinadi.
+- Xatoliklar TPXFailureHandler orqali bostiriladi.

@@ -1,0 +1,146 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TPX - Spiral Issiq Pol" Height="650" Width="450" 
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#333333"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="5,0"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,10,0,0"/>
+            <Setter Property="Background" Value="#FFA500"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="TPX - Avtomat Ulitka (Spiral)" FontSize="22" FontWeight="Bold" Foreground="#333333" Margin="0,0,0,5"/>
+            <TextBlock Text="Xona ichida issiq pol trubalarini chizish." FontSize="14" Foreground="#666666" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                
+                <!-- Geometriya parametrlar -->
+                <GroupBox Header="Geometriya" Margin="0,0,0,10" Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Max kontur uzunligi (m):"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" x:Name="tbMaxLen" Text="80"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Qadam (shag) (mm):"/>
+                        <ComboBox Grid.Row="1" Grid.Column="1" x:Name="cbStep">
+                            <ComboBoxItem Content="100"/>
+                            <ComboBoxItem Content="150"/>
+                            <ComboBoxItem Content="200" IsSelected="True"/>
+                            <ComboBoxItem Content="250"/>
+                            <ComboBoxItem Content="300"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Devordan offset (mm):"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="tbWallOffset" Text="150"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Konturlar soni:"/>
+                        <ComboBox Grid.Row="3" Grid.Column="1" x:Name="cbCircuits">
+                            <ComboBoxItem Content="Avto (Hisoblash)" IsSelected="True"/>
+                            <ComboBoxItem Content="1 ta"/>
+                            <ComboBoxItem Content="2 ta"/>
+                            <ComboBoxItem Content="3 ta"/>
+                            <ComboBoxItem Content="4 ta"/>
+                        </ComboBox>
+                    </Grid>
+                </GroupBox>
+
+                <!-- BIM parametrlar -->
+                <GroupBox Header="BIM Sozlamalar" Margin="0,0,0,10" Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Truba tipi:"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cbPipeType"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Diametr (mm):"/>
+                        <ComboBox Grid.Row="1" Grid.Column="1" x:Name="cbDiameter">
+                            <ComboBoxItem Content="16" IsSelected="True"/>
+                            <ComboBoxItem Content="20"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Poldan offset (mm):"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="tbZOffset" Text="30"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Sistema (Podacha):"/>
+                        <ComboBox Grid.Row="3" Grid.Column="1" x:Name="cbSystemSupply"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Sistema (Obratka):"/>
+                        <ComboBox Grid.Row="4" Grid.Column="1" x:Name="cbSystemReturn"/>
+                    </Grid>
+                </GroupBox>
+
+                <TextBlock Text="ESLATMA: Dastur ishlash uchun Xonani tanlang, keyin ochiq uchlar (kollektor tomon) qayerda bo'lishini ko'rsating (nuqta bosing)." 
+                           TextWrapping="Wrap" Foreground="#888888" FontSize="12" FontStyle="Italic" Margin="0,10,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <Grid Grid.Row="2" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" x:Name="btnRun" Content="Chizish 🚀"/>
+            <Button Grid.Column="2" x:Name="btnCancel" Content="Bekor qilish" Background="#CCCCCC" Foreground="#333333"/>
+        </Grid>
+    </Grid>
+</Window>

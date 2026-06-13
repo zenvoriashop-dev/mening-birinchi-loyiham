@@ -1,0 +1,211 @@
+================================================================================
+                    AUTOMATICA 1 — PROMPT VA VAZIFALAR HUJJATI
+================================================================================
+
+################################################################################
+BOB 1: PROMPTLAR — Loyiha Tarixi va Texnik Talablar
+################################################################################
+
+1.1 LOYIHA TARIXI
+─────────────────
+Automatica 1 — bu issiq pol (underfloor heating) konturlarini avtomatik 
+guruhlash, quvvat hisoblash va razdelitel joylashtirish uchun yaratilgan 
+pyRevit plagin. Bu plagin quyidagi 3 ta alohida plaginni birlashtiradi:
+
+  • GroupCircuits  — konturlarni topologik guruhlash va parametrlarni yozish
+  • CalcPower      — quvvat hisoblash + razdelitel joylashtirish  
+  • SmartCircuits  — yuqoridagi ikkisini birlashtirishga uringan versiya
+
+SmartCircuits versiyasida 13 ta jiddiy kamchilik aniqlandi va Automatica 1 
+bu kamchiliklarni to'liq bartaraf qiladi hamda yangi funksiyalarni qo'shadi.
+
+1.2 TUZATILGAN KAMCHILIKLAR
+───────────────────────────
+# JIDDIY:
+1. Saralash yo'nalishi yo'q edi → 4 yo'nalishli saralash qo'shildi
+2. Minimal uzunlik filtri yo'q edi → tbMinLength maydoni qo'shildi
+3. Union o'chirish logikasi ishonchsiz edi → tartib to'g'irlandi
+
+# BUG:
+4. gap_ft scope xatosi → try blokidan tashqarida e'lon qilinadi
+5. crv scope xatosi → BreakCurve dan keyin Curve yangilanadi
+
+# O'RTA:
+6. min_elev faqat uzunlikda ishlardi → tarmoq topishda ham qo'llaniladi
+7. FailureHandler yo'q edi → SimpleFailureHandler qo'shildi
+8. Level/Offset xatosi → None check + fallback aniqlash
+
+# PAST:
+9.  TransactionGroup + bitta Transaction → robust try/catch
+10. Parametr yozish tartibsizligi → BreakCurve dan keyin yoziladi
+11. Auto-spacing edge case → robust fallback
+12. Config kalitlari chalkashligi → AT1_ prefiksi
+13. Fitting konnektorlari nomuvofqiligi → yagona get_connectors()
+
+1.3 YANGI FUNKSIYALAR
+─────────────────────
+A) 4 YO'NALISHLI SARALASH
+   - Chapdan → O'ngga (X o'sish)
+   - O'ngdan → Chapga (X kamayish)
+   - Tepadan → Pastga (Y kamayish)
+   - Pastdan → Tepaga (Y o'sish)
+
+B) YOZUVLAR BILAN / YOZUVSIZ REJIM
+   - CheckBox: "Parametrlarni yozish"
+   - O'chirilsa faqat kesish va razdelitel joylashtiriladi
+
+C) 2 XIL RAZDELITEL JOYLASHTIRISH USLUBI
+   - Topologik markaz: yo'l bo'ylab 50% nuqta
+   - Grafik markaz: 4+ parallel trubalarning eng qisqasini o'rtasidan kesish
+
+D) KONTUR RAQAMIDAN BOSHLASH
+   - Boshlang'ich raqamni kiritish imkoniyati (masalan 5 dan boshlash)
+
+E) BATAFSIL HISOBOT
+   - Har bir kontur haqida batafsil ma'lumot yakuniy oynada
+
+1.4 TEXNIK TALABLAR
+───────────────────
+• Revit API versiyasi: 2022+
+• Python versiyasi: IronPython 2.7 (pyRevit ichki)
+• Framework: pyRevit + WPF (XAML)
+• O'lchov birliklari: Revit API ichki = feet, foydalanuvchi = mm/m
+• Konversiya: 1 foot = 304.8 mm, 1 mm = 0.00328084 feet
+
+
+################################################################################
+BOB 2: SCRIPT VAZIFALARI — Har Bir Funksiyaning Batafsil Tavsifi
+################################################################################
+
+2.1 SimpleFailureHandler
+────────────────────────
+VAZIFA:  Revit'ning "Tarmoq uzildi" kabi ogohlantirishlarni bostirish
+KIRISH:  failuresAccessor (Revit API)
+CHIQISH: FailureProcessingResult.Continue
+QOIDALAR:
+  - Faqat ogohlantirishlarni o'chiradi (DeleteWarning)
+  - Xatolarni o'zgartirmaydi
+  - Transaction boshlanishida SetFailuresPreprocessor bilan ulanadi
+
+2.2 get_connectors(elem, include_logical=False)
+────────────────────────────────────────────────
+VAZIFA:  Elementning MEP konnektorlarini qaytarish
+KIRISH:  elem — Pipe, PipeFitting, FamilyInstance va h.k.
+         include_logical — True bo'lsa Logical konnektorlar ham qaytariladi
+CHIQISH: list of Connector
+QOIDALAR:
+  - ConnectorManager yoki MEPModel.ConnectorManager orqali oladi
+  - Default holda Logical konnektorlar filtrlanadi
+  - Xato bo'lsa bo'sh list qaytaradi
+
+2.3 get_network(start_elem, min_elev_ft=0)
+──────────────────────────────────────────
+VAZIFA:  Bitta elementdan boshlab uning konturidagi barcha truba/fitinglarni topish
+KIRISH:  start_elem — boshlang'ich element
+         min_elev_ft — optional balandlik filtri
+CHIQISH: (network_elems, network_ids, tails, avg_x, avg_y)
+QOIDALAR:
+  - BFS (Breadth-First Search) algoritmi
+  - Truba, Fiting, FlexPipe, MechanicalEquipment kategoriyalarini qidiradi
+  - 2 dan ortiq konnektorli fiting = troynik → to'xtash nuqtasi (tail)
+  - Ochiq konnektorlar = tail
+  - Uskuna (MechanicalEquipment) = tail
+  - avg_x — barcha tails ning X koordinatalari o'rtachasi
+  - avg_y — barcha tails ning Y koordinatalari o'rtachasi
+
+2.4 calc_network_metraj(elements, min_elev_ft)
+───────────────────────────────────────────────
+VAZIFA:  Tarmoqdagi barcha elementlarning umumiy uzunligini hisoblash
+KIRISH:  elements — tarmoq elementlari ro'yxati
+         min_elev_ft — minimal balandlik (futda)
+CHIQISH: total_ft — umumiy uzunlik futda
+QOIDALAR:
+  - Faqat min_elev_ft dan baland elementlar hisobga olinadi
+  - Pipe: CURVE_ELEM_LENGTH parametri
+  - Fitting: "Длина" parametri yoki get_fitting_length() fallback
+  - Boshqa kategoriyalar skip qilinadi
+
+2.5 get_fitting_length(fitting)
+───────────────────────────────
+VAZIFA:  Fiting (burilish, o'tish) uzunligini hisoblash
+KIRISH:  fitting — FamilyInstance (PipeFitting)
+CHIQISH: length_ft — uzunlik futda
+QOIDALAR:
+  - Agar "Angle" + "Радиус изгиба" mavjud → arc_length = R × θ
+  - Fallback: konnektorlar orasidagi masofa
+  - Xato bo'lsa 0 qaytaradi
+
+2.6 find_auto_spacing(elems)
+────────────────────────────
+VAZIFA:  Kontur trubalarining o'qi oraliqini (qadam) avtomatik aniqlash
+KIRISH:  elems — kontur elementlari
+CHIQISH: spacing_mm — qadam millimetrda (0 agar aniqlanmasa)
+QOIDALAR:
+  - Faqat 500mm dan uzun trubalar hisobga olinadi
+  - Bir xil yo'nalishli (parallel) trubalar guruhlanadi
+  - Eng ko'p parallel trubalar yo'nalishi — asosiy yo'nalish
+  - Perpendicular proeksiya bo'yicha oraliqlar hisoblanadi
+  - Eng ko'p takrorlangan oraliq (50mm ga yaxlitlangan) qaytariladi
+
+2.7 find_visual_center_pipe(elems) — YANGI
+──────────────────────────────────────────
+VAZIFA:  Kontur ichidagi vizual markazni topish (grafik uslub)
+KIRISH:  elems — kontur elementlari
+CHIQISH: (pipe_element, midpoint) yoki None
+QOIDALAR:
+  - Barcha trubalardan parallel (burchak < 5°) bo'lganlarini topadi
+  - Kamida 4 ta parallel truba bo'lishi shart
+  - Parallel trubalardan ENG QISQASINI topadi
+  - Shu trubaning o'rtasidan midpoint hisoblanadi
+  - 4 tadan kam parallel bo'lsa None qaytaradi (topologik fallback ishlatiladi)
+
+2.8 find_topological_center(network_elems)
+──────────────────────────────────────────
+VAZIFA:  Kontur bo'ylab 50% nuqtadagi trubani topish (eski uslub)
+KIRISH:  network_elems — kontur elementlari
+CHIQISH: (pipe_element, midpoint, param_val)
+QOIDALAR:
+  - Adjacency list quriladi
+  - Start node: faqat 1 ta qo'shniga ega element
+  - Yo'l bo'ylab yurish (DFS-like chain)
+  - Jami uzunlikning 50% nuqtasi hisoblanadi
+  - Agar fiting ustiga tushsa — eng yaqin trubaga o'tadi
+  - param_val — truba kurvasi bo'ylab 0..1 oralig'idagi pozitsiya
+
+2.9 write_param(elem, param_name, value)
+────────────────────────────────────────
+VAZIFA:  Elementga parametr qiymatini yozish
+KIRISH:  elem, param_name (string), value
+CHIQISH: yo'q (void)
+QOIDALAR:
+  - LookupParameter orqali parametrni topadi
+  - IsReadOnly tekshiradi
+  - str(value) sifatida yozadi
+
+2.10 ASOSIY ISHGA TUSHIRISH (Main Execution)
+─────────────────────────────────────────────
+TARTIB:
+  1. UI oynasi ochiladi, sozlamalar yuklanadi
+  2. Foydalanuvchi "Ishga tushirish" bosadi
+  3. Tanlangan elementlar olinadi (yoki PickObjects)
+  4. Kategoriya bo'yicha filtrlanadi
+  5. get_network() bilan tarmoqlar topiladi
+  6. Minimal uzunlik filtri qo'llaniladi
+  7. Tanlangan yo'nalish bo'yicha saralanadi
+  8. TransactionGroup boshlanadi
+  9. Har bir tarmoq uchun:
+     a. Transaction boshlanadi (FailureHandler bilan)
+     b. Uzunlik hisoblanadi (min_elev filtri bilan)
+     c. Auto-spacing yoki qo'lda qadam aniqlanadi
+     d. Quvvat hisoblanadi (matritsa bo'yicha)
+     e. Razdelitel joyi aniqlanadi (topologik/grafik)
+     f. BreakCurve — truba kesiladi
+     g. Union fitting o'chiriladi
+     h. doc.Regenerate()
+     i. Gap yaratiladi (20mm)
+     j. Razdelitel joylashtiriladi
+     k. Razdelitel aylantiriladi (truba yo'nalishi bo'yicha)
+     l. Parametrlar yoziladi (agar "Yozuvlar" yoqilgan bo'lsa)
+     m. Transaction commit
+  10. TransactionGroup assimilate
+  11. Yakuniy hisobot ko'rsatiladi
